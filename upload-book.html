@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Book - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for currency functionality */
+        .currency-section {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .currency-toggle {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .currency-label {
+            margin-right: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .currency-switch {
+            position: relative;
+            display: inline-block;
+            width: 70px;
+            height: 32px;
+        }
+        
+        .currency-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .currency-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .currency-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        .currency-switch input:checked + .currency-slider {
+            background-color: var(--primary-color);
+        }
+        
+        .currency-switch input:checked + .currency-slider:before {
+            transform: translateX(38px);
+        }
+        
+        .currency-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .pkr-text {
+            left: 8px;
+        }
+        
+        .usd-text {
+            right: 8px;
+        }
+        
+        .price-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .price-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .price-input-wrapper {
+            position: relative;
+        }
+        
+        .price-input-wrapper .currency-symbol {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .price-input-wrapper input {
+            padding-left: 35px;
+            width: 100%;
+        }
+        
+        .converted-price {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background-color: rgba(74, 111, 165, 0.1);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        .converted-price strong {
+            color: var(--primary-color);
+        }
+        
+        .exchange-rate-info {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .currency-active {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo - Left Side -->
+            <div class="logo-section">
+                <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+                <span class="logo-text">SECONDPAGE</span>
+            </div>
+            
+            <!-- Navigation Links - Center -->
+            <div class="nav-center">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" id="nav-home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="book-listing.html" class="nav-link" id="nav-browse">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                    <a href="categories.html" class="nav-link" id="nav-categories">
+                        <i class="fas fa-list"></i> Categories
+                    </a>
+                    <a href="upload-book.html" class="nav-link" id="nav-upload">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                    </a>
+                    <a href="my-orders.html" class="nav-link" id="nav-orders">
+                        <i class="fas fa-shopping-bag"></i> My Orders
+                    </a>
+                    <a href="contact.html" class="nav-link" id="nav-contact">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="nav-right">
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Upload Form -->
+    <div class="upload-container">
+        <div class="upload-header">
+            <h2>Upload Your Book</h2>
+            <p class="text-muted">Share your books with other students</p>
+        </div>
+        
+        <!-- Currency Selection Section -->
+        <div class="currency-section">
+            <h3><i class="fas fa-money-bill-wave"></i> Pricing & Currency</h3>
+            <p class="text-muted">Select your preferred currency for pricing</p>
+            
+            <div class="currency-toggle">
+                <span class="currency-label">Currency:</span>
+                <label class="currency-switch">
+                    <input type="checkbox" id="currencyToggle">
+                    <span class="currency-slider">
+                        <span class="currency-text pkr-text">PKR</span>
+                        <span class="currency-text usd-text">USD</span>
+                    </span>
+                </label>
+                <span style="margin-left: 1rem; font-weight: 500;" id="activeCurrencyDisplay">Pakistani Rupees (PKR)</span>
+            </div>
+            
+            <div class="exchange-rate-info">
+                <i class="fas fa-info-circle"></i> 
+                Current exchange rate: 1 USD = <span id="exchangeRate">280</span> PKR
+                <small style="margin-left: 0.5rem;">(You can update this rate if needed)</small>
+            </div>
+        </div>
+        
+        <form id="uploadForm">
+            <div class="upload-form">
+                <div class="form-group">
+                    <label for="bookTitle">Book Title *</label>
+                    <input type="text" id="bookTitle" name="bookTitle" required placeholder="Enter book title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" name="author" required placeholder="Enter author name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="isbn">ISBN Number</label>
+                    <input type="text" id="isbn" name="isbn" placeholder="Enter ISBN number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Action & Adventure">Action & Adventure</option>
+                        <option value="Biographies">Biographies & True Accounts</option>
+                        <option value="Business">Business & Economics</option>
+                        <option value="Computing">Computing & Digital Media</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Literature">Literature</option>
+                        <option value="Science">Science</option>
+                        <option value="Textbooks">Textbooks</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="condition">Book Condition *</label>
+                    <select id="condition" name="condition" required>
+                        <option value="">Select Condition</option>
+                        <option value="New">New</option>
+                        <option value="Like New">Like New</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                    </select>
+                </div>
+                
+                <!-- Price Section -->
+                <div class="price-container">
+                    <!-- Selling Price -->
+                    <div class="form-group">
+                        <label for="sellingPrice">Selling Price *</label>
+                        <div class="price-input-wrapper">
+                            <span class="currency-symbol" id="sellingCurrencySymbol">Rs</span>
+                            <input type="number" id="sellingPrice" name="sellingPrice" min="0" step="0.01" required 
+                                   placeholder="Enter selling price">
+                        </div>
+                        <div class="converted-price" id="sellingConverted">
+                            <strong>≈ 0 USD</strong> (0 PKR)
+                        </div>
+                        <small>Selling price in <span id="sellingCurrencyText" class="currency-active">Pakistani Rupees (PKR)</span></small>
+                    </div>
+                    
+                    <!-- Rent Price -->
+                    <div class="form-group">
+                        <label for="rentPrice">Rent Price/Day (Optional)</label>
+                        <div class="price-input-wrapper">
+                            <span class="currency-symbol" id="rentCurrencySymbol">Rs</span>
+                            <input type="number" id="rentPrice" name="rentPrice" min="0" step="0.01" 
+                                   placeholder="Enter rent per day">
+                        </div>
+                        <div class="converted-price" id="rentConverted">
+                            <strong>≈ 0 USD/day</strong> (0 PKR/day)
+                        </div>
+                        <small>Daily rent in <span id="rentCurrencyText" class="currency-active">Pakistani Rupees (PKR)</span></small>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="description">Book Description *</label>
+                    <textarea id="description" name="description" rows="5" required placeholder="Describe the book, its condition, and any important details"></textarea>
+                </div>
+                
+                <!-- WhatsApp Number Field -->
+                <div class="form-group">
+                    <label for="whatsappNumber">WhatsApp Number (Optional)</label>
+                    <input type="tel" id="whatsappNumber" name="whatsappNumber" 
+                           placeholder="e.g., +923001234567">
+                    <small>Other users can contact you about this book via WhatsApp</small>
+                </div>
+                
+                <!-- Image Upload -->
+                <div class="form-group full-width">
+                    <label for="bookImage">Upload Book Image *</label>
+                    <div class="upload-preview" id="uploadPreview">
+                        <img id="imagePreview" src="" alt="Book Preview">
+                        <div id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                            <p>Drag & drop your book image here or click to browse</p>
+                            <input type="file" id="bookImage" name="bookImage" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-secondary mt-2" onclick="document.getElementById('bookImage').click()">
+                                <i class="fas fa-upload"></i> Choose Image
+                            </button>
+                            <p class="text-muted mt-1">Maximum file size: 5MB</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload"></i> Upload Book
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+    // Currency Management
+    const exchangeRate = 280; // Default exchange rate: 1 USD = 280 PKR
+    let isUSD = false; // Default currency is PKR
+    
+    // DOM Elements
+    const currencyToggle = document.getElementById('currencyToggle');
+    const activeCurrencyDisplay = document.getElementById('activeCurrencyDisplay');
+    const exchangeRateDisplay = document.getElementById('exchangeRate');
+    const sellingPriceInput = document.getElementById('sellingPrice');
+    const rentPriceInput = document.getElementById('rentPrice');
+    const sellingCurrencySymbol = document.getElementById('sellingCurrencySymbol');
+    const rentCurrencySymbol = document.getElementById('rentCurrencySymbol');
+    const sellingCurrencyText = document.getElementById('sellingCurrencyText');
+    const rentCurrencyText = document.getElementById('rentCurrencyText');
+    const sellingConverted = document.getElementById('sellingConverted');
+    const rentConverted = document.getElementById('rentConverted');
+    
+    // Initialize currency display
+    exchangeRateDisplay.textContent = exchangeRate;
+    
+    // Currency toggle functionality
+    currencyToggle.addEventListener('change', function() {
+        isUSD = this.checked;
+        updateCurrencyDisplay();
+        updatePricePlaceholders();
+        convertPrices();
+    });
+    
+    // Update currency display
+    function updateCurrencyDisplay() {
+        if (isUSD) {
+            activeCurrencyDisplay.textContent = "US Dollars (USD)";
+            sellingCurrencySymbol.textContent = "$";
+            rentCurrencySymbol.textContent = "$";
+            sellingCurrencyText.textContent = "US Dollars (USD)";
+            rentCurrencyText.textContent = "US Dollars (USD)";
+            sellingCurrencyText.classList.add('currency-active');
+            rentCurrencyText.classList.add('currency-active');
+        } else {
+            activeCurrencyDisplay.textContent = "Pakistani Rupees (PKR)";
+            sellingCurrencySymbol.textContent = "Rs";
+            rentCurrencySymbol.textContent = "Rs";
+            sellingCurrencyText.textContent = "Pakistani Rupees (PKR)";
+            rentCurrencyText.textContent = "Pakistani Rupees (PKR)";
+            sellingCurrencyText.classList.add('currency-active');
+            rentCurrencyText.classList.add('currency-active');
+        }
+    }
+    
+    // Update price input placeholders
+    function updatePricePlaceholders() {
+        if (isUSD) {
+            sellingPriceInput.placeholder = "Enter selling price in USD";
+            rentPriceInput.placeholder = "Enter rent per day in USD";
+        } else {
+            sellingPriceInput.placeholder = "Enter selling price in PKR";
+            rentPriceInput.placeholder = "Enter rent per day in PKR";
+        }
+    }
+    
+    // Convert and display prices in both currencies
+    function convertPrices() {
+        const sellingPrice = parseFloat(sellingPriceInput.value) || 0;
+        const rentPrice = parseFloat(rentPriceInput.value) || 0;
+        
+        if (isUSD) {
+            // Convert from USD to PKR
+            const sellingPKR = sellingPrice * exchangeRate;
+            const rentPKR = rentPrice * exchangeRate;
+            
+            sellingConverted.innerHTML = `<strong>≈ ${sellingPKR.toFixed(0)} PKR</strong> (${sellingPrice.toFixed(2)} USD)`;
+            
+            if (rentPrice > 0) {
+                rentConverted.innerHTML = `<strong>≈ ${rentPKR.toFixed(0)} PKR/day</strong> (${rentPrice.toFixed(2)} USD/day)`;
+            } else {
+                rentConverted.innerHTML = `<strong>≈ 0 PKR/day</strong> (0 USD/day)`;
+            }
+        } else {
+            // Convert from PKR to USD
+            const sellingUSD = sellingPrice / exchangeRate;
+            const rentUSD = rentPrice / exchangeRate;
+            
+            sellingConverted.innerHTML = `<strong>≈ ${sellingUSD.toFixed(2)} USD</strong> (${sellingPrice.toFixed(0)} PKR)`;
+            
+            if (rentPrice > 0) {
+                rentConverted.innerHTML = `<strong>≈ ${rentUSD.toFixed(2)} USD/day</strong> (${rentPrice.toFixed(0)} PKR/day)`;
+            } else {
+                rentConverted.innerHTML = `<strong>≈ 0 USD/day</strong> (0 PKR/day)`;
+            }
+        }
+    }
+    
+    // Add event listeners to price inputs for real-time conversion
+    sellingPriceInput.addEventListener('input', convertPrices);
+    rentPriceInput.addEventListener('input', convertPrices);
+    
+    // Initialize currency display
+    updateCurrencyDisplay();
+    updatePricePlaceholders();
+    convertPrices();
+    
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        if (currentUser) {
+            // User is logged in
+            logoutBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+            logoutBtn.onclick = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            };
+        } else {
+            // User is not logged in - Allow browsing but check on upload
+            logoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+            logoutBtn.onclick = function() {
+                window.location.href = 'login.html';
+            };
+            
+            // Form submission pe login check karein
+            const form = document.getElementById('uploadForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (confirm('You need to login to upload books. Go to login page?')) {
+                    window.location.href = 'login.html';
+                }
+            });
+        }
+    });
+    
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    });
+    
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.querySelector('i').className = 
+            navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+    
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    });
+    
+    // Image Preview
+    document.getElementById('bookImage').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+            
+            // Check file type
+            if (!file.type.match('image.*')) {
+                alert('Please select an image file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('imagePreview');
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                document.getElementById('uploadArea').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Drag and drop
+    const uploadPreview = document.getElementById('uploadPreview');
+    uploadPreview.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadPreview.style.borderColor = 'var(--primary-color)';
+        uploadPreview.style.backgroundColor = 'rgba(74, 111, 165, 0.05)';
+    });
+    
+    uploadPreview.addEventListener('dragleave', () => {
+        uploadPreview.style.borderColor = '';
+        uploadPreview.style.backgroundColor = '';
+    });
+    
+    uploadPreview.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadPreview.style.borderColor = '';
+        uploadPreview.style.backgroundColor = '';
+        
+        if (e.dataTransfer.files.length) {
+            document.getElementById('bookImage').files = e.dataTransfer.files;
+            const event = new Event('change');
+            document.getElementById('bookImage').dispatchEvent(event);
+        }
+    });
+    
+    // Form Submission - YE IMPORTANT CHANGE HAI
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            alert('Please login to upload books');
+            return;
+        }
+        
+        // Check if image is uploaded
+        const imagePreview = document.getElementById('imagePreview');
+        if (imagePreview.style.display !== 'block') {
+            alert('Please upload a book image');
+            return;
+        }
+        
+        // Get form values
+        const sellingPrice = parseFloat(document.getElementById('sellingPrice').value) || 0;
+        const rentPrice = parseFloat(document.getElementById('rentPrice').value) || null;
+        const whatsappNumber = document.getElementById('whatsappNumber').value.trim() || null;
+        
+        // Convert prices if needed
+        let sellingPricePKR, sellingPriceUSD, rentPricePKR, rentPriceUSD;
+        
+        if (isUSD) {
+            // Prices entered in USD, convert to PKR for storage
+            sellingPricePKR = sellingPrice * exchangeRate;
+            sellingPriceUSD = sellingPrice;
+            rentPricePKR = rentPrice ? rentPrice * exchangeRate : null;
+            rentPriceUSD = rentPrice;
+        } else {
+            // Prices entered in PKR, convert to USD for storage
+            sellingPricePKR = sellingPrice;
+            sellingPriceUSD = sellingPrice / exchangeRate;
+            rentPricePKR = rentPrice;
+            rentPriceUSD = rentPrice ? rentPrice / exchangeRate : null;
+        }
+        
+        // FIX: Remove decimals for PKR prices
+        if (!isUSD) {
+            sellingPricePKR = Math.round(sellingPricePKR);
+            if (rentPricePKR) rentPricePKR = Math.round(rentPricePKR);
+        }
+        
+        const bookData = {
+            id: Date.now(),
+            title: document.getElementById('bookTitle').value,
+            author: document.getElementById('author').value,
+            isbn: document.getElementById('isbn').value || null,
+            category: document.getElementById('category').value,
+            condition: document.getElementById('condition').value,
+            // Store BOTH PKR and USD prices
+            pricePKR: sellingPricePKR,
+            priceUSD: sellingPriceUSD,
+            rentPricePKR: rentPricePKR,
+            rentPriceUSD: rentPriceUSD,
+            // Store which currency was selected
+            currency: isUSD ? "USD" : "PKR",
+            // Also store original entered price for reference
+            enteredPrice: sellingPrice,
+            enteredRentPrice: rentPrice,
+            exchangeRate: exchangeRate,
+            description: document.getElementById('description').value,
+            whatsappNumber: whatsappNumber,
+            uploadedBy: currentUser.id,
+            uploaderName: currentUser.studentId || currentUser.fullName,
+            uploadedDate: new Date().toISOString(),
+            status: 'available',
+            image: imagePreview.src,
+            // Initialize rating fields
+            ratings: [],
+            averageRating: 0,
+            totalRatings: 0
+        };
+        
+        // Initialize books array if it doesn't exist
+        let books = JSON.parse(localStorage.getItem('bookRentalBooks'));
+        if (!books) {
+            books = [];
+        }
+        
+        // Add new book
+        books.push(bookData);
+        
+        // Save to localStorage
+        localStorage.setItem('bookRentalBooks', JSON.stringify(books));
+        
+        // Update user's uploaded books
+        const users = JSON.parse(localStorage.getItem('bookRentalUsers')) || [];
+        const userIndex = users.findIndex(u => u.id === currentUser.id);
+        if (userIndex !== -1) {
+            if (!users[userIndex].uploadedBooks) {
+                users[userIndex].uploadedBooks = [];
+            }
+            users[userIndex].uploadedBooks.push(bookData.id);
+            localStorage.setItem('bookRentalUsers', JSON.stringify(users));
+        }
+        
+        alert('Book uploaded successfully!');
+        
+        // Reset form
+        this.reset();
+        imagePreview.style.display = 'none';
+        document.getElementById('uploadArea').style.display = 'block';
+        
+        // Reset currency to default
+        currencyToggle.checked = false;
+        isUSD = false;
+        updateCurrencyDisplay();
+        updatePricePlaceholders();
+        convertPrices();
+        
+        // Redirect to book listing
+        setTimeout(() => {
+            window.location.href = 'book-listing.html';
+        }, 1500);
+    });
+</script>
+<script src="init.js"></script>
+</body>
+</html>

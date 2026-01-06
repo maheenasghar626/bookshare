@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Books - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo - Left Side -->
+        <div class="logo-section">
+            <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+            <span class="logo-text">SECONDPAGE</span>
+        </div>
+        
+        <!-- Navigation Links - Center -->
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" id="nav-home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="book-listing.html" class="nav-link" id="nav-browse">
+                    <i class="fas fa-book-open"></i> Browse Books
+                </a>
+                <a href="categories.html" class="nav-link" id="nav-categories">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="upload-book.html" class="nav-link" id="nav-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                </a>
+                <a href="my-orders.html" class="nav-link" id="nav-orders">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="contact.html" class="nav-link" id="nav-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+        
+        <!-- Right Side Actions -->
+        <div class="nav-right">
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by title, author, or category...">
+            </div>
+            <button class="btn btn-secondary filter-btn" id="filterBtn">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+        </div>
+        
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All Books</button>
+            <button class="category-btn" data-category="Engineering">Engineering</button>
+            <button class="category-btn" data-category="Fiction">Fiction</button>
+            <button class="category-btn" data-category="Business">Business</button>
+            <button class="category-btn" data-category="Science">Science</button>
+            <button class="category-btn" data-category="Literature">Literature</button>
+            <button class="category-btn" data-category="Top Rated" id="topRatedBtn">
+                <i class="fas fa-star"></i> Top Rated
+            </button>
+        </div>
+        
+        <div class="books-grid" id="booksGrid">
+            <!-- Books will be loaded dynamically -->
+        </div>
+        
+        <div id="noResults" class="empty-state" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No Books Found</h3>
+            <p>Try different search terms or upload a book!</p>
+            <a href="upload-book.html" class="btn btn-primary mt-2">
+                <i class="fas fa-cloud-upload-alt"></i> Upload Book
+            </a>
+        </div>
+    </section>
+
+ <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    });
+    
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.querySelector('i').className = 
+            navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+    
+    // Helper function to get price with correct currency
+    function getPriceWithCurrency(book) {
+        const currency = book.currency || 'PKR';
+        const price = book.rentPricePKR || book.pricePKR || book.rentPrice || book.price || 'Contact';
+        
+        if (price === 'Contact') return 'Contact';
+        
+        // Format the price based on currency
+        if (currency === 'PKR') {
+            return `PKR ${price}`;
+        } else if (currency === 'USD') {
+            return `$${price}`;
+        } else {
+            return `₹${price}`;
+        }
+    }
+    
+    // Helper function to get currency symbol
+    function getCurrencySymbol(book) {
+        const currency = book.currency || 'PKR';
+        
+        if (currency === 'PKR') return 'PKR';
+        if (currency === 'USD') return '$';
+        return '₹';
+    }
+    
+    // Star rating generator for book cards
+    function generateStarRating(rating) {
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.5;
+        let stars = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (i <= fullStars) {
+                stars += '<i class="fas fa-star"></i>';
+            } else if (i === fullStars + 1 && hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+    
+    // Check authentication
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        if (currentUser) {
+            logoutBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+            logoutBtn.onclick = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            };
+        } else {
+            logoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+            logoutBtn.onclick = function() {
+                window.location.href = 'login.html';
+            };
+        }
+        
+        loadBooks();
+    });
+    
+    // Load all books
+    function loadBooks(category = 'all', searchTerm = '') {
+        let books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+        const grid = document.getElementById('booksGrid');
+        const noResults = document.getElementById('noResults');
+        
+        // Show empty state if no books
+        if (books.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-book"></i>
+                    <h3>No Books Available Yet</h3>
+                    <p>Be the first to upload a book!</p>
+                    <a href="upload-book.html" class="btn btn-primary mt-2">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload First Book
+                    </a>
+                </div>
+            `;
+            noResults.style.display = 'none';
+            return;
+        }
+        
+        // Filter books
+        let filteredBooks = books;
+        
+        if (category === 'Top Rated') {
+            // Sort by rating (highest first)
+            filteredBooks = filteredBooks
+                .filter(book => book.averageRating >= 4)
+                .sort((a, b) => (b.averageRating || 0) - (a.averageRating || 0));
+        } else if (category !== 'all') {
+            filteredBooks = filteredBooks.filter(book => book.category === category);
+        }
+        
+        if (searchTerm) {
+            const term = searchTerm.toLowerCase();
+            filteredBooks = filteredBooks.filter(book => 
+                book.title.toLowerCase().includes(term) ||
+                book.author.toLowerCase().includes(term) ||
+                (book.category && book.category.toLowerCase().includes(term))
+            );
+        }
+        
+        // Clear grid
+        grid.innerHTML = '';
+        
+        if (filteredBooks.length === 0) {
+            noResults.style.display = 'block';
+            return;
+        }
+        
+        noResults.style.display = 'none';
+        
+        // Display books
+        filteredBooks.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            
+            // Get price with correct currency
+            const displayedPrice = getPriceWithCurrency(book);
+            
+            bookCard.innerHTML = `
+                <div class="book-image">
+                    <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                    <span class="book-badge">${book.condition || 'Good'}</span>
+                    ${book.averageRating >= 4 ? `<span class="book-badge" style="background-color: #ffc107; left: 10px;">Top Rated</span>` : ''}
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">${book.title}</h3>
+                    <p class="book-author">By ${book.author}</p>
+                    <p class="book-category">${book.category || 'General'}</p>
+                    
+                    <!-- Rating Display -->
+                    <div class="book-rating">
+                        <div class="book-rating-stars">
+                            ${generateStarRating(book.averageRating || 0)}
+                        </div>
+                        <span class="book-rating-text">
+                            ${book.averageRating || '0.0'} (${book.totalRatings || 0})
+                        </span>
+                    </div>
+                    
+                    <div class="book-price">${displayedPrice}</div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary btn-sm view-details" data-id="${book.id}">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        <button class="btn btn-secondary btn-sm contact-owner" data-id="${book.id}">
+                            <i class="fab fa-whatsapp"></i> Contact
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            grid.appendChild(bookCard);
+        });
+        
+        // Add event listeners for view details and contact
+        document.querySelectorAll('.view-details').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book) {
+                    localStorage.setItem('selectedBook', JSON.stringify(book));
+                    window.location.href = 'book-detail.html';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.contact-owner').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book && book.whatsappNumber) {
+                    // Open WhatsApp with pre-filled message
+                    const message = `Hi, I'm interested in your book "${book.title}" on SecondPage`;
+                    const whatsappURL = `https://wa.me/${book.whatsappNumber}?text=${encodeURIComponent(message)}`;
+                    window.open(whatsappURL, '_blank');
+                } else if (book) {
+                    alert(`Contact ${book.uploaderName || 'the owner'} about "${book.title}"\n\nWhatsApp number not available.`);
+                }
+            });
+        });
+    }
+    
+    // Category filter
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Get category
+            const category = this.dataset.category;
+            
+            // Load books for category
+            const searchTerm = document.getElementById('searchInput').value;
+            loadBooks(category, searchTerm);
+        });
+    });
+    
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', function() {
+        const category = document.querySelector('.category-btn.active').dataset.category;
+        loadBooks(category, this.value);
+    });
+    
+    // Filter button
+    document.getElementById('filterBtn').addEventListener('click', function() {
+        alert('Advanced filter functionality coming soon!');
+    });
+    
+    // Logout handler
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser) {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        } else {
+            window.location.href = 'login.html';
+        }
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-links') && !e.target.closest('.menu-toggle')) {
+            navLinks.classList.remove('active');
+            menuToggle.querySelector('i').className = 'fas fa-bars';
+        }
+    });
+</script>
+<script src="init.js"></script>
+</body>
+</html>

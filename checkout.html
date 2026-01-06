@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo - Left Side -->
+        <div class="logo-section">
+            <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+            <span class="logo-text">SECONDPAGE</span>
+        </div>
+        
+        <!-- Navigation Links - Center -->
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" id="nav-home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="book-listing.html" class="nav-link" id="nav-browse">
+                    <i class="fas fa-book-open"></i> Browse Books
+                </a>
+                <a href="categories.html" class="nav-link" id="nav-categories">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="upload-book.html" class="nav-link" id="nav-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                </a>
+                <a href="my-orders.html" class="nav-link" id="nav-orders">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="contact.html" class="nav-link" id="nav-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+        
+        <!-- Right Side Actions -->
+        <div class="nav-right">
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Checkout Section -->
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <h2>Shipping Details</h2>
+            
+            <form id="shippingForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address Line 1 *</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address2">Address Line 2</label>
+                    <input type="text" id="address2" name="address2">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode *</label>
+                        <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}">
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <h3>Payment Method</h3>
+                    
+                    <div class="payment-method" id="codMethod">
+                        <input type="radio" id="cod" name="payment" value="COD" checked>
+                        <label for="cod">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <h4>Cash on Delivery</h4>
+                                <p>Pay when you receive the book</p>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="payment-method" id="onlineMethod">
+                        <input type="radio" id="online" name="payment" value="Online">
+                        <label for="online">
+                            <i class="fas fa-credit-card"></i>
+                            <div>
+                                <h4>Online Payment</h4>
+                                <p>Pay now using UPI/Card/Net Banking</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </form>
+        </div>
+        
+        <div class="order-summary" id="orderSummary">
+            <!-- Order summary will be loaded dynamically -->
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').className = 
+                navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        });
+        
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('logoutBtn').innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+                // Auto-fill user details
+                document.getElementById('fullName').value = currentUser.fullName || '';
+                document.getElementById('email').value = currentUser.email || '';
+                document.getElementById('phone').value = currentUser.phone || '';
+            } else {
+                alert('Please login to checkout');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            loadOrderSummary();
+            setupPaymentSelection();
+        });
+        
+        // Load order summary
+        function loadOrderSummary() {
+            const checkoutData = JSON.parse(localStorage.getItem('checkoutData'));
+            const summary = document.getElementById('orderSummary');
+            
+            if (!checkoutData || !checkoutData.book) {
+                summary.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>No Items in Cart</h3>
+                        <p>Please add books to checkout</p>
+                        <a href="book-listing.html" class="btn btn-primary mt-2">
+                            <i class="fas fa-book-open"></i> Browse Books
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const book = checkoutData.book;
+            summary.innerHTML = `
+                <h2>Order Summary</h2>
+                <div class="order-item">
+                    <div class="order-item-img">
+                        <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                    </div>
+                    <div class="order-item-info">
+                        <h3>${book.title}</h3>
+                        <p>By ${book.author}</p>
+                        <p>Duration: ${checkoutData.duration} days</p>
+                    </div>
+                </div>
+                
+                <div class="order-total">
+                    <div class="total-item">
+                        <span>Rent:</span>
+                        <span>₹${checkoutData.totalRent}</span>
+                    </div>
+                    <div class="total-item">
+                        <span>Security Deposit:</span>
+                        <span>₹${checkoutData.securityDeposit}</span>
+                    </div>
+                    <div class="total-item final">
+                        <span>Total Amount:</span>
+                        <span>₹${checkoutData.totalPrice}</span>
+                    </div>
+                </div>
+                
+                <div class="terms-info mt-2">
+                    <h4>Deposit Terms:</h4>
+                    <ol>
+                        <li>Security deposit is refundable upon book return</li>
+                        <li>Book must be returned in original condition</li>
+                        <li>Late returns may incur additional charges</li>
+                    </ol>
+                </div>
+            `;
+        }
+        
+        // Setup payment method selection
+        function setupPaymentSelection() {
+            const codMethod = document.getElementById('codMethod');
+            const onlineMethod = document.getElementById('onlineMethod');
+            
+            codMethod.addEventListener('click', function() {
+                document.getElementById('cod').checked = true;
+                codMethod.classList.add('selected');
+                onlineMethod.classList.remove('selected');
+            });
+            
+            onlineMethod.addEventListener('click', function() {
+                document.getElementById('online').checked = true;
+                onlineMethod.classList.add('selected');
+                codMethod.classList.remove('selected');
+            });
+            
+            // Initialize selection
+            codMethod.classList.add('selected');
+        }
+        
+        // Form submission
+        document.getElementById('shippingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const checkoutData = JSON.parse(localStorage.getItem('checkoutData'));
+            if (!checkoutData) {
+                alert('No checkout data found');
+                return;
+            }
+            
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            
+            // Create order
+            const order = {
+                orderId: 'BR' + Date.now(),
+                orderDate: new Date().toISOString(),
+                bookId: checkoutData.book.id,
+                bookTitle: checkoutData.book.title,
+                bookAuthor: checkoutData.book.author,
+                bookImage: checkoutData.book.image,
+                duration: checkoutData.duration,
+                totalAmount: checkoutData.totalPrice,
+                rentAmount: checkoutData.totalRent,
+                depositAmount: checkoutData.securityDeposit,
+                paymentMethod: paymentMethod,
+                paymentStatus: paymentMethod === 'COD' ? 'Pending' : 'Paid',
+                orderStatus: 'Processing',
+                shippingAddress: {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    address2: document.getElementById('address2').value,
+                    city: document.getElementById('city').value,
+                    pincode: document.getElementById('pincode').value
+                },
+                userId: JSON.parse(localStorage.getItem('currentUser')).id
+            };
+            
+            // Get existing orders
+            const orders = JSON.parse(localStorage.getItem('bookRentalOrders')) || [];
+            orders.push(order);
+            localStorage.setItem('bookRentalOrders', JSON.stringify(orders));
+            
+            // Update user's orders
+            const users = JSON.parse(localStorage.getItem('bookRentalUsers')) || [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                if (!users[userIndex].orders) {
+                    users[userIndex].orders = [];
+                }
+                users[userIndex].orders.push(order.orderId);
+                localStorage.setItem('bookRentalUsers', JSON.stringify(users));
+                
+                // Update current user session
+                currentUser.orders = users[userIndex].orders;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            
+            // Clear checkout data
+            localStorage.removeItem('checkoutData');
+            localStorage.removeItem('selectedBook');
+            
+            // Show success message
+            alert(`Order placed successfully! Order ID: ${order.orderId}`);
+            
+            // Redirect to orders page
+            window.location.href = 'my-orders.html';
+        });
+        
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+    <script src="init.js"></script>
+</body>
+</html>

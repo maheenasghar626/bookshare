@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* WhatsApp Contact Styles */
+        .whatsapp-contact-card {
+            background-color: rgba(37, 211, 102, 0.1);
+            border: 1px solid #25D366;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .whatsapp-contact-card h4 {
+            color: #25D366;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn-success {
+            background-color: #25D366;
+            color: white;
+            border: none;
+        }
+        
+        .btn-success:hover {
+            background-color: #1DA851;
+            color: white;
+        }
+        
+        .owner-contact-section {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        /* Rating System Styles */
+        .rating-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .rating-overview {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .average-rating {
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+        
+        .rating-stars {
+            margin: 0.5rem 0;
+            font-size: 1.5rem;
+            color: #ffc107;
+        }
+        
+        .total-ratings {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .rating-breakdown {
+            flex: 1;
+        }
+        
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rating-bar span {
+            min-width: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .bar-container {
+            flex: 1;
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .bar {
+            height: 100%;
+            background-color: #ffc107;
+            border-radius: 4px;
+        }
+        
+        .add-rating {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(74, 111, 165, 0.05);
+            border-radius: var(--border-radius);
+        }
+        
+        .star-rating-input {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .stars i {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .stars i:hover,
+        .stars i.active {
+            color: #ffc107;
+        }
+        
+        #selectedRatingText {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-left: 0.5rem;
+        }
+        
+        .reviews-list {
+            margin-top: 2rem;
+        }
+        
+        .review-item {
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            background-color: var(--bg-color);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        .reviewer-info i {
+            font-size: 1.2rem;
+        }
+        
+        .review-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-rating i {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        .rating-value {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .review-comment {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+        
+        .no-reviews {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+        
+        .no-reviews i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--border-color);
+        }
+        
+        /* Dark mode support */
+        [data-theme="dark"] .add-rating {
+            background-color: rgba(109, 156, 232, 0.05);
+        }
+        
+        [data-theme="dark"] .review-item {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo - Left Side -->
+            <div class="logo-section">
+                <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+                <span class="logo-text">SECONDPAGE</span>
+            </div>
+            
+            <!-- Navigation Links - Center -->
+            <div class="nav-center">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="book-listing.html" class="nav-link">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                    <a href="categories.html" class="nav-link">
+                        <i class="fas fa-list"></i> Categories
+                    </a>
+                    <a href="upload-book.html" class="nav-link">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                    </a>
+                    <a href="my-orders.html" class="nav-link">
+                        <i class="fas fa-shopping-bag"></i> My Orders
+                    </a>
+                    <a href="contact.html" class="nav-link">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="nav-right">
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Book Detail Section -->
+    <div class="book-detail-container" id="bookDetail">
+        <!-- Content will be loaded dynamically -->
+    </div>
+
+    <script src="auth.js"></script>
+<script src="books.js"></script>
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    });
+    
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.querySelector('i').className = 
+            navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+    
+    // Navbar Authentication Setup
+    function setupNavbarAuth() {
+        const logoutBtn = document.getElementById('logoutBtn');
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        if (currentUser) {
+            // User is logged in
+            logoutBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+            logoutBtn.onclick = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            };
+        } else {
+            // User is not logged in
+            logoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+            logoutBtn.onclick = function() {
+                window.location.href = 'login.html';
+            };
+        }
+    }
+    
+    // Check authentication
+    document.addEventListener('DOMContentLoaded', function() {
+        setupNavbarAuth();
+        loadBookDetails();
+    });
+    
+    // Star rating helper functions
+    let selectedRating = 0;
+    
+    function generateStarRating(rating) {
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.5;
+        let stars = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (i <= fullStars) {
+                stars += '<i class="fas fa-star"></i>';
+            } else if (i === fullStars + 1 && hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+    
+    function calculateStarPercentage(book, starCount) {
+        if (!book.ratings || book.ratings.length === 0) return 0;
+        const count = book.ratings.filter(r => r.rating === starCount).length;
+        return (count / book.ratings.length) * 100;
+    }
+    
+    function countStarRatings(book, starCount) {
+        if (!book.ratings) return 0;
+        return book.ratings.filter(r => r.rating === starCount).length;
+    }
+    
+    function loadReviews(book) {
+        const reviewsContainer = document.getElementById('reviewsContainer');
+        if (!book.ratings || book.ratings.length === 0) {
+            reviewsContainer.innerHTML = `
+                <div class="no-reviews">
+                    <i class="far fa-star"></i>
+                    <p>No reviews yet. Be the first to review this book!</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Sort reviews by date (newest first)
+        const sortedReviews = [...book.ratings].sort((a, b) => 
+            new Date(b.date) - new Date(a.date)
+        );
+        
+        reviewsContainer.innerHTML = '';
+        sortedReviews.forEach(review => {
+            const reviewElement = document.createElement('div');
+            reviewElement.className = 'review-item';
+            reviewElement.innerHTML = `
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>User ${review.userId.toString().slice(-4)}</span>
+                    </div>
+                    <div class="review-date">
+                        ${new Date(review.date).toLocaleDateString('en-IN')}
+                    </div>
+                </div>
+                <div class="review-rating">
+                    ${generateStarRating(review.rating)}
+                    <span class="rating-value">${review.rating}.0</span>
+                </div>
+                ${review.comment ? `<div class="review-comment">${review.comment}</div>` : ''}
+            `;
+            reviewsContainer.appendChild(reviewElement);
+        });
+    }
+    
+    function updateStarDisplay(rating) {
+        document.querySelectorAll('#ratingStars i').forEach((star, index) => {
+            if (index < rating) {
+                star.className = 'fas fa-star active';
+            } else {
+                star.className = 'far fa-star';
+            }
+        });
+    }
+    
+    function highlightStars(rating) {
+        document.querySelectorAll('#ratingStars i').forEach((star, index) => {
+            if (index < rating) {
+                star.className = 'fas fa-star active';
+            } else {
+                star.className = 'far fa-star';
+            }
+        });
+    }
+    
+    // Helper function to get price with correct currency
+    function getPriceWithCurrency(book) {
+        const currency = book.currency || 'PKR';
+        const price = book.rentPricePKR || book.pricePKR || book.rentPrice || book.price || 'Contact';
+        
+        if (price === 'Contact') return 'Contact';
+        
+        // Format the price based on currency
+        if (currency === 'PKR') {
+            return `PKR ${price}`;
+        } else if (currency === 'USD') {
+            return `$${price}`;
+        } else {
+            return `₹${price}`;
+        }
+    }
+    
+    // Helper function to get rent price for calculations
+    function getRentPrice(book) {
+        const currency = book.currency || 'PKR';
+        
+        if (currency === 'PKR') {
+            return book.rentPricePKR || book.pricePKR || book.rentPrice || book.price || 50;
+        } else if (currency === 'USD') {
+            return book.rentPriceUSD || book.priceUSD || book.rentPrice || book.price || 0.18;
+        } else {
+            return book.rentPrice || book.price || 50;
+        }
+    }
+    
+    // Helper function to get currency symbol
+    function getCurrencySymbol(book) {
+        const currency = book.currency || 'PKR';
+        
+        if (currency === 'PKR') return 'PKR';
+        if (currency === 'USD') return '$';
+        return '₹';
+    }
+    
+    // Load book details
+    function loadBookDetails() {
+        const book = JSON.parse(localStorage.getItem('selectedBook'));
+        const container = document.getElementById('bookDetail');
+        
+        if (!book) {
+            container.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Book Not Found</h3>
+                    <p>Please select a book from the listing page.</p>
+                    <a href="book-listing.html" class="btn btn-primary mt-2">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Get currency information
+        const currencySymbol = getCurrencySymbol(book);
+        const displayedPrice = getPriceWithCurrency(book);
+        
+        container.innerHTML = `
+            <div class="book-detail-img">
+                <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                <h3 class="mt-2">${displayedPrice}</h3>
+                
+                <!-- Rating display on image card -->
+                <div class="book-card-rating" style="margin-top: 1rem;">
+                    <div class="rating-stars" style="font-size: 1.2rem;">
+                        ${generateStarRating(book.averageRating || 0)}
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--text-light);">
+                        ${book.averageRating || '0.0'} (${book.totalRatings || 0} ratings)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-detail-info">
+                <h1 class="book-title-large">${book.title}</h1>
+                <p class="book-author-large">By ${book.author}</p>
+                
+                <div class="book-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">${book.category || 'General'}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Condition</span>
+                        <span class="meta-value">${book.condition || 'Good'}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Seller</span>
+                        <span class="meta-value">${book.uploaderName || 'Student'}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Currency</span>
+                        <span class="meta-value">${book.currency || 'PKR'}</span>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp Contact Section -->
+                <div class="owner-contact-section">
+                    ${book.whatsappNumber ? 
+                        `<div class="whatsapp-contact-card">
+                            <h4><i class="fab fa-whatsapp"></i> Contact Owner</h4>
+                            <p>You can contact ${book.uploaderName || 'the owner'} directly on WhatsApp about this book</p>
+                            <a href="https://wa.me/${book.whatsappNumber}?text=Hi%2C%20I%27m%20interested%20in%20your%20book%20%22${encodeURIComponent(book.title)}%22%20on%20SecondPage" 
+                               target="_blank" class="btn btn-success btn-full">
+                                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                            </a>
+                            <small class="text-muted mt-1">This will open WhatsApp with a pre-filled message about "${book.title}"</small>
+                        </div>` : 
+                        `<div class="contact-info">
+                            <h4>Contact Owner</h4>
+                            <p>Please contact ${book.uploaderName || 'the owner'} through their profile</p>
+                        </div>`
+                    }
+                </div>
+                
+                <div class="rental-details">
+                    <h3>Rental Details</h3>
+                    <div class="duration-selector">
+                        <label for="duration">Select Rental Duration:</label>
+                        <select id="duration">
+                            <option value="7">7 Days</option>
+                            <option value="10" selected>10 Days</option>
+                            <option value="15">15 Days</option>
+                            <option value="30">30 Days</option>
+                        </select>
+                    </div>
+                    
+                    <div class="price-details" id="priceDetails">
+                        <!-- Price details will be calculated here -->
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" id="rentBtn">
+                        <i class="fas fa-shopping-cart"></i> Rent This Book
+                    </button>
+                </div>
+                
+                <div class="book-description">
+                    <h3>Description</h3>
+                    <p>${book.description || 'No description available.'}</p>
+                </div>
+                
+                <!-- Rating Section -->
+                <div class="rating-section" id="ratingSection">
+                    <h3>Book Ratings & Reviews</h3>
+                    
+                    <div class="rating-overview">
+                        <div class="average-rating">
+                            <div class="rating-number">${book.averageRating || '0.0'}</div>
+                            <div class="rating-stars">
+                                ${generateStarRating(book.averageRating || 0)}
+                            </div>
+                            <div class="total-ratings">${book.totalRatings || 0} ratings</div>
+                        </div>
+                        
+                        <div class="rating-breakdown">
+                            <div class="rating-bar">
+                                <span>5 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: ${calculateStarPercentage(book, 5)}%"></div>
+                                </div>
+                                <span>${countStarRatings(book, 5)}</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>4 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: ${calculateStarPercentage(book, 4)}%"></div>
+                                </div>
+                                <span>${countStarRatings(book, 4)}</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>3 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: ${calculateStarPercentage(book, 3)}%"></div>
+                                </div>
+                                <span>${countStarRatings(book, 3)}</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>2 stars</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: ${calculateStarPercentage(book, 2)}%"></div>
+                                </div>
+                                <span>${countStarRatings(book, 2)}</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>1 star</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: ${calculateStarPercentage(book, 1)}%"></div>
+                                </div>
+                                <span>${countStarRatings(book, 1)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Add/Edit Rating Form -->
+                    <div class="add-rating" id="addRatingForm">
+                        <h4>Add Your Rating</h4>
+                        <div class="star-rating-input">
+                            <span>Your Rating: </span>
+                            <div class="stars" id="ratingStars">
+                                <i class="far fa-star" data-value="1"></i>
+                                <i class="far fa-star" data-value="2"></i>
+                                <i class="far fa-star" data-value="3"></i>
+                                <i class="far fa-star" data-value="4"></i>
+                                <i class="far fa-star" data-value="5"></i>
+                            </div>
+                            <span id="selectedRatingText">Not rated yet</span>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="ratingComment" placeholder="Share your experience with this book (optional)" rows="3"></textarea>
+                        </div>
+                        <button class="btn btn-primary" id="submitRatingBtn">
+                            <i class="fas fa-star"></i> Submit Rating
+                        </button>
+                    </div>
+                    
+                    <!-- Reviews List -->
+                    <div class="reviews-list" id="reviewsList">
+                        <h4>User Reviews</h4>
+                        <div id="reviewsContainer">
+                            <!-- Reviews will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terms-info">
+                    <h4>Important Terms & Conditions</h4>
+                    <ol>
+                        <li>Books must be returned in the same condition as received</li>
+                        <li>Late returns will incur additional charges</li>
+                        <li>Damaged books will be charged for repair or replacement</li>
+                        <li>Contact owner for pickup/delivery arrangements</li>
+                        <li>Payment to be made directly to the book owner</li>
+                    </ol>
+                </div>
+            </div>
+        `;
+        
+        // Calculate and display price
+        updatePriceDetails();
+        
+        // Add event listeners
+        document.getElementById('duration').addEventListener('change', updatePriceDetails);
+        document.getElementById('rentBtn').addEventListener('click', rentBook);
+        
+        // Load reviews
+        loadReviews(book);
+        
+        // Setup rating functionality
+        setupRatingFunctionality(book);
+        
+        // Check if user already rated this book
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser) {
+            const userRating = BookManager.getUserRating(book.id, currentUser.id);
+            if (userRating) {
+                selectedRating = userRating.rating;
+                updateStarDisplay(selectedRating);
+                document.getElementById('selectedRatingText').textContent = 
+                    selectedRating + (selectedRating === 1 ? ' star' : ' stars');
+                document.getElementById('ratingComment').value = userRating.comment || '';
+            }
+        }
+    }
+    
+    function setupRatingFunctionality(book) {
+        // Star rating input functionality
+        document.querySelectorAll('#ratingStars i').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.value);
+                updateStarDisplay(selectedRating);
+                document.getElementById('selectedRatingText').textContent = 
+                    selectedRating + (selectedRating === 1 ? ' star' : ' stars');
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const hoverRating = parseInt(this.dataset.value);
+                highlightStars(hoverRating);
+            });
+        });
+        
+        document.getElementById('ratingStars').addEventListener('mouseleave', () => {
+            highlightStars(selectedRating);
+        });
+        
+        // Submit rating button
+        document.getElementById('submitRatingBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('Please login to rate this book');
+                return;
+            }
+            
+            if (selectedRating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+            
+            const comment = document.getElementById('ratingComment').value;
+            
+            // Add rating using BookManager
+            const success = BookManager.addRating(book.id, currentUser.id, selectedRating, comment);
+            
+            if (success) {
+                alert('Rating submitted successfully!');
+                
+                // Update book data
+                const updatedBook = BookManager.getBookById(book.id);
+                localStorage.setItem('selectedBook', JSON.stringify(updatedBook));
+                
+                // Reload book details
+                loadBookDetails();
+            } else {
+                alert('Error submitting rating');
+            }
+        });
+    }
+    
+    function updatePriceDetails() {
+        const book = JSON.parse(localStorage.getItem('selectedBook'));
+        if (!book) return;
+        
+        const duration = parseInt(document.getElementById('duration').value);
+        const rentPrice = getRentPrice(book);
+        const currencySymbol = getCurrencySymbol(book);
+        const securityDeposit = 100;
+        const totalRent = rentPrice * duration;
+        const totalPrice = totalRent + securityDeposit;
+        
+        // Format numbers properly
+        const formatNumber = (num) => {
+            if (currencySymbol === 'PKR') {
+                return num.toFixed(0); // No decimal for PKR
+            } else if (currencySymbol === '$') {
+                return num.toFixed(2); // 2 decimals for USD
+            }
+            return num.toFixed(0);
+        };
+        
+        document.getElementById('priceDetails').innerHTML = `
+            <div class="price-item">
+                <span>Rent Price/Day:</span>
+                <span>${currencySymbol}${formatNumber(rentPrice)}</span>
+            </div>
+            <div class="price-item">
+                <span>Duration:</span>
+                <span>${duration} Days</span>
+            </div>
+            <div class="price-item">
+                <span>Total Rent:</span>
+                <span>${currencySymbol}${formatNumber(totalRent)}</span>
+            </div>
+            <div class="price-item">
+                <span>Security Deposit:</span>
+                <span>${currencySymbol}${securityDeposit}</span>
+            </div>
+            <div class="price-item total">
+                <span>Total Amount:</span>
+                <span>${currencySymbol}${formatNumber(totalPrice)}</span>
+            </div>
+        `;
+    }
+    
+    function rentBook() {
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            if (confirm('You need to login to rent this book. Go to login page?')) {
+                window.location.href = 'login.html';
+            }
+            return;
+        }
+        
+        const book = JSON.parse(localStorage.getItem('selectedBook'));
+        if (!book) {
+            alert('Book information not found');
+            return;
+        }
+        
+        const duration = parseInt(document.getElementById('duration').value);
+        const rentPrice = getRentPrice(book);
+        const currencySymbol = getCurrencySymbol(book);
+        const totalRent = rentPrice * duration;
+        const totalPrice = totalRent + 100;
+        
+        // Store checkout data
+        const checkoutData = {
+            book: book,
+            duration: duration,
+            totalPrice: totalPrice,
+            rentPrice: rentPrice,
+            totalRent: totalRent,
+            currencySymbol: currencySymbol,
+            securityDeposit: 100
+        };
+        
+        localStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+        
+        // Redirect to checkout
+        window.location.href = 'checkout.html';
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-links') && !e.target.closest('.menu-toggle')) {
+            navLinks.classList.remove('active');
+            menuToggle.querySelector('i').className = 'fas fa-bars';
+        }
+    });
+</script>
+<script src="init.js"></script>
+</body>
+</html>

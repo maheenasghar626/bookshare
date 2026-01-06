@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* WhatsApp Contact Styles for homepage */
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1DA851;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo - Left Side -->
+        <div class="logo-section">
+            <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+            <span class="logo-text">SECONDPAGE</span>
+        </div>
+        
+        <!-- Navigation Links - Center -->
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="book-listing.html" class="nav-link">
+                    <i class="fas fa-book-open"></i> Browse Books
+                </a>
+                <a href="categories.html" class="nav-link">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="upload-book.html" class="nav-link">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                </a>
+                <a href="my-orders.html" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="contact.html" class="nav-link">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+        
+        <!-- Right Side Actions -->
+        <div class="nav-right">
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary btn-sm login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to <span class="highlight">SecondPage</span></h1>
+                <p class="hero-subtitle">Read. Borrow. Share</p>
+                <p class="hero-description">Second Page is a community for book sharing and borrowing. Whether it's a children's school book, a novel you loved, or a rare find, it gives books a second chance to be read and loved. Easy, affordable, and eco-friendly.</p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="book-listing.html" class="btn btn-secondary">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=928&q=80" alt="Books Collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- University Introduction -->
+    <section class="university-intro">
+        <div class="container">
+            <h2 class="section-title">Features of Second Page Network</h2>
+            <div class="university-content">
+                <div class="university-text">
+            
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Save up to 70% on book costs</li>
+                        <li><i class="fas fa-check-circle"></i> Connect with more book lovers like you</li>
+                        <li><i class="fas fa-check-circle"></i> Easy book upload with photo capture</li>
+                        <li><i class="fas fa-check-circle"></i> Secure borrowing system</li>
+                        <li><i class="fas fa-check-circle"></i> Direct chat with book owners via WhatsApp</li>
+                        <li><i class="fas fa-check-circle"></i> Earn by sharing your unused books</li>
+                    </ul>
+                </div>
+                <div class="university-stats">
+                    <div class="stat">
+                        <i class="fas fa-book"></i>
+                        <h3 id="totalBooks">0</h3>
+                        <p>Books Shared</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalUsers">0</h3>
+                        <p>Active Users</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Featured Books -->
+    <section class="featured-books">
+        <div class="container">
+            <h2 class="section-title">Recently Added Books</h2>
+            <div class="books-grid" id="featuredBooksGrid">
+                <!-- Books will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Top Rated Books Section -->
+    <section class="featured-books" style="background-color: var(--light-color);">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-star" style="color: #ffc107;"></i> Top Rated Books</h2>
+            <div class="books-grid" id="topRatedBooksGrid">
+                <!-- Top rated books will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How SecondPage Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Sign Up</h3>
+                    <p>Create your account with youe correct details</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-camera"></i>
+                    <h3>Upload</h3>
+                    <p>Add books with photos, WhatsApp number and descriptions</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-search"></i>
+                    <h3>Discover</h3>
+                    <p>Browse books shared by others</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Connect via WhatsApp</h3>
+                    <p>Chat with owners directly on WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="university-intro" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white;">Ready to Start Sharing?</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Join the community of people who are saving money and making connections through SecondPage.
+            </p>
+            <div class="hero-buttons" style="justify-content: center;">
+                <a href="signup.html" class="btn" style="background-color: white; color: var(--primary-color);">
+                    <i class="fas fa-user-plus"></i> Sign Up Now
+                </a>
+                <a href="upload-book.html" class="btn" style="background-color: transparent; border: 2px solid white; color: white;">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Your First Book
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-book"></i>
+                        <h3>Second Page</h3>
+                    </div>
+                    <p>Second Page... Connecting people through books.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1AQvPyFD6S/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_secondpage._/" target="_blank"><i class="fab fa-instagram"></i></a>
+                
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="book-listing.html">Browse Books</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="upload-book.html">Upload Book</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="categories.html">Engineering</a>
+                    <a href="categories.html">Science</a>
+                    <a href="categories.html">Literature</a>
+                    <a href="categories.html">Business</a>
+                    <a href="categories.html">Fiction</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +92315 5983606</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SecondPage. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+<script src="books.js"></script>
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    });
+    
+    function updateThemeIcon(theme) {
+        const icon = themeToggle.querySelector('i');
+        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.querySelector('i').className = 
+            navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-links') && !e.target.closest('.menu-toggle')) {
+            navLinks.classList.remove('active');
+            menuToggle.querySelector('i').className = 'fas fa-bars';
+        }
+    });
+    
+    // Helper function to get price with correct currency
+    function getPriceWithCurrency(book) {
+        const currency = book.currency || 'PKR';
+        const price = book.rentPricePKR || book.pricePKR || book.rentPrice || book.price || 'Contact';
+        
+        if (price === 'Contact') return 'Contact';
+        
+        // Format the price based on currency
+        if (currency === 'PKR') {
+            return `PKR ${price}`;
+        } else if (currency === 'USD') {
+            return `$${price}`;
+        } else {
+            return `₹${price}`;
+        }
+    }
+    
+    // Helper function to get currency symbol
+    function getCurrencySymbol(book) {
+        const currency = book.currency || 'PKR';
+        
+        if (currency === 'PKR') return 'PKR';
+        if (currency === 'USD') return '$';
+        return '₹';
+    }
+    
+    // Star rating generator
+    function generateStarRating(rating) {
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.5;
+        let stars = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (i <= fullStars) {
+                stars += '<i class="fas fa-star"></i>';
+            } else if (i === fullStars + 1 && hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+    
+    // Update stats and check authentication
+    function updateStats() {
+        const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+        const users = JSON.parse(localStorage.getItem('bookRentalUsers')) || [];
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        document.getElementById('totalBooks').textContent = books.length;
+        document.getElementById('totalUsers').textContent = users.length;
+        
+        // Update login button if user is logged in
+        const loginBtn = document.getElementById('loginBtn');
+        if (currentUser) {
+            loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+            loginBtn.href = "#";
+            loginBtn.onclick = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                }
+            };
+        } else {
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+            loginBtn.href = "login.html";
+            loginBtn.onclick = null;
+        }
+        
+        // Load featured books
+        loadFeaturedBooks(books);
+        loadTopRatedBooks();
+    }
+    
+    function loadFeaturedBooks(books) {
+        const grid = document.getElementById('featuredBooksGrid');
+        
+        if (books.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-book"></i>
+                    <h3>No Books Available Yet</h3>
+                    <p>Be the first to upload a book!</p>
+                    <div class="hero-buttons" style="justify-content: center; margin-top: 1.5rem;">
+                        <a href="signup.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Sign Up First
+                        </a>
+                        <a href="upload-book.html" class="btn btn-secondary">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                        </a>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+        
+        // Sort by date (newest first) and take first 6
+        const featuredBooks = [...books]
+            .sort((a, b) => new Date(b.uploadedDate) - new Date(a.uploadedDate))
+            .slice(0, 6);
+        
+        grid.innerHTML = '';
+        
+        featuredBooks.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            
+            // Get price with correct currency
+            const displayedPrice = getPriceWithCurrency(book);
+            
+            bookCard.innerHTML = `
+                <div class="book-image">
+                    <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                    <span class="book-badge">${book.condition || 'Good'}</span>
+                    ${book.averageRating >= 4 ? `<span class="book-badge" style="background-color: #ffc107; left: 10px;">Top Rated</span>` : ''}
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">${book.title}</h3>
+                    <p class="book-author">By ${book.author}</p>
+                    <p class="book-category">${book.category || 'General'}</p>
+                    
+                    <!-- Rating Display -->
+                    <div class="book-rating">
+                        <div class="book-rating-stars">
+                            ${generateStarRating(book.averageRating || 0)}
+                        </div>
+                        <span class="book-rating-text">
+                            ${book.averageRating || '0.0'} (${book.totalRatings || 0})
+                        </span>
+                    </div>
+                    
+                    <div class="book-price">${displayedPrice}</div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary btn-sm view-details" data-id="${book.id}">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        <button class="btn btn-secondary btn-sm contact-owner" data-id="${book.id}">
+                            <i class="fab fa-whatsapp"></i> Contact
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            grid.appendChild(bookCard);
+        });
+        
+        // Add event listeners
+        document.querySelectorAll('.view-details').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book) {
+                    localStorage.setItem('selectedBook', JSON.stringify(book));
+                    window.location.href = 'book-detail.html';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.contact-owner').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book && book.whatsappNumber) {
+                    // Open WhatsApp with pre-filled message
+                    const message = `Hi, I'm interested in your book "${book.title}" on SecondPage`;
+                    const whatsappURL = `https://wa.me/${book.whatsappNumber}?text=${encodeURIComponent(message)}`;
+                    window.open(whatsappURL, '_blank');
+                } else if (book) {
+                    alert(`Contact ${book.uploaderName || 'the owner'} about "${book.title}"\n\nWhatsApp number not available.`);
+                }
+            });
+        });
+    }
+    
+    function loadTopRatedBooks() {
+        const grid = document.getElementById('topRatedBooksGrid');
+        const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+        
+        if (books.length === 0) {
+            grid.innerHTML = '';
+            return;
+        }
+        
+        // Get top rated books (rating >= 4)
+        const topRatedBooks = books
+            .filter(book => book.averageRating >= 4)
+            .sort((a, b) => (b.averageRating || 0) - (a.averageRating || 0))
+            .slice(0, 6);
+        
+        if (topRatedBooks.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-star"></i>
+                    <h3>No Top Rated Books Yet</h3>
+                    <p>Be the first to rate a book!</p>
+                    <a href="book-listing.html" class="btn btn-primary mt-2">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                </div>
+            `;
+            return;
+        }
+        
+        grid.innerHTML = '';
+        
+        topRatedBooks.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            
+            // Get price with correct currency
+            const displayedPrice = getPriceWithCurrency(book);
+            
+            bookCard.innerHTML = `
+                <div class="book-image">
+                    <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                    <span class="book-badge">${book.condition || 'Good'}</span>
+                    <span class="book-badge" style="background-color: #ffc107; left: 10px;">
+                        <i class="fas fa-star"></i> ${book.averageRating || '0.0'}
+                    </span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">${book.title}</h3>
+                    <p class="book-author">By ${book.author}</p>
+                    <p class="book-category">${book.category || 'General'}</p>
+                    
+                    <!-- Rating Display -->
+                    <div class="book-rating">
+                        <div class="book-rating-stars">
+                            ${generateStarRating(book.averageRating || 0)}
+                        </div>
+                        <span class="book-rating-text">
+                            ${book.averageRating || '0.0'} (${book.totalRatings || 0})
+                        </span>
+                    </div>
+                    
+                    <div class="book-price">${displayedPrice}</div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary btn-sm view-details" data-id="${book.id}">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        <button class="btn btn-secondary btn-sm contact-owner" data-id="${book.id}">
+                            <i class="fab fa-whatsapp"></i> Contact
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            grid.appendChild(bookCard);
+        });
+        
+        // Add event listeners
+        document.querySelectorAll('.view-details').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book) {
+                    localStorage.setItem('selectedBook', JSON.stringify(book));
+                    window.location.href = 'book-detail.html';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.contact-owner').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookId = this.dataset.id;
+                const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                const book = books.find(b => b.id == bookId);
+                
+                if (book && book.whatsappNumber) {
+                    // Open WhatsApp with pre-filled message
+                    const message = `Hi, I'm interested in your book "${book.title}" on SecondPage`;
+                    const whatsappURL = `https://wa.me/${book.whatsappNumber}?text=${encodeURIComponent(message)}`;
+                    window.open(whatsappURL, '_blank');
+                } else if (book) {
+                    alert(`Contact ${book.uploaderName || 'the owner'} about "${book.title}"\n\nWhatsApp number not available.`);
+                }
+            });
+        });
+    }
+    
+    // Navbar Authentication Setup
+    function setupNavbarAuth() {
+        const loginBtn = document.getElementById('loginBtn');
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        if (currentUser) {
+            // User is logged in
+            loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+            loginBtn.href = "#";
+            loginBtn.onclick = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                }
+            };
+        } else {
+            // User is not logged in
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+            loginBtn.href = "login.html";
+            loginBtn.onclick = null;
+        }
+    }
+    
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+        setupNavbarAuth();
+        updateStats();
+    });
+</script>
+<script src="init.js"></script>
+</body>
+</html>

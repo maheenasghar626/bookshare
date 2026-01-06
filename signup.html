@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+    /* Terms checkbox styling */
+    .checkbox-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+        line-height: 1.5;
+    }
+    
+    .checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        flex-shrink: 0;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+    }
+    
+    .checkbox-label a {
+        color: var(--primary-color);
+        text-decoration: underline;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .checkbox-label a:hover {
+        color: var(--secondary-color);
+    }
+    
+    /* For error state */
+    .checkbox-label input:required:not(:checked) {
+        border-color: var(--danger-color);
+    }
+</style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo - Left Side -->
+            <div class="logo-section">
+                <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+                <span class="logo-text">SECONDPAGE</span>
+            </div>
+            
+            <!-- Navigation Links - Center -->
+            <div class="nav-center">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" id="nav-home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="book-listing.html" class="nav-link" id="nav-browse">
+                        <i class="fas fa-book-open"></i> Browse Books
+                    </a>
+                    <a href="categories.html" class="nav-link" id="nav-categories">
+                        <i class="fas fa-list"></i> Categories
+                    </a>
+                    <a href="upload-book.html" class="nav-link" id="nav-upload">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                    </a>
+                    <a href="my-orders.html" class="nav-link" id="nav-orders">
+                        <i class="fas fa-shopping-bag"></i> My Orders
+                    </a>
+                    <a href="contact.html" class="nav-link" id="nav-contact">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="nav-right">
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Signup Form -->
+    <div class="form-container">
+        <h2>Join SecondPage Community</h2>
+        <form id="signupForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="yourname@example.com">
+                    <small>Enter a valid email address</small>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="userType">Account Type *</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select Account Type</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="professional">Working Professional</option>
+                        <option value="reader">Book Reader</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Contact Number *</label>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,11}" placeholder="10-11 digit mobile number">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" required placeholder="Enter your city">
+                </div>
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="gender" value="male" required> Male
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="other"> Other
+                        </label>
+    
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Optional fields for students only -->
+            <div id="studentFields" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="institution">Institution/University (Optional)</label>
+                        <input type="text" id="institution" name="institution" placeholder="Your university or institution">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Student ID (Optional)</label>
+                        <input type="text" id="studentId" name="studentId" placeholder="Your student ID">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department (Optional)</label>
+                        <select id="department" name="department">
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="English Literature">English Literature</option>
+                            <option value="Environmental Sciences">Environmental Sciences</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Semester (Optional)</label>
+                        <select id="semester" name="semester">
+                            <option value="">Select Semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional optional fields for all users -->
+            <div class="form-group">
+                <label for="address">Address (Optional)</label>
+                <textarea id="address" name="address" rows="3" placeholder="Your complete address"></textarea>
+            </div>
+            
+            <!-- WhatsApp Contact -->
+            <div class="whatsapp-contact">
+                <div>
+                    <p style="margin: 0; font-weight: 500;">Need help with signup?</p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.9rem;">
+                        <a href="https://wa.me/92332702958?text=Hi%20I%20need%20help%20with%20SecondPage%20signup" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chat with us on WhatsApp
+                        </a> - We'll help you create your account
+                    </p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a> *
+                </label>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </div>
+            
+            <p class="text-center">
+                Already have an account? <a href="login.html">Login here</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').className = 
+                navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        });
+        
+        // Show/hide student fields based on user type
+        document.getElementById('userType').addEventListener('change', function() {
+            const studentFields = document.getElementById('studentFields');
+            if (this.value === 'student') {
+                studentFields.style.display = 'block';
+                // Make student fields required if student is selected
+                document.getElementById('institution').required = false;
+                document.getElementById('studentId').required = false;
+                document.getElementById('department').required = false;
+                document.getElementById('semester').required = false;
+            } else {
+                studentFields.style.display = 'none';
+                // Remove required attribute if not student
+                document.getElementById('institution').required = false;
+                document.getElementById('studentId').required = false;
+                document.getElementById('department').required = false;
+                document.getElementById('semester').required = false;
+            }
+        });
+        
+        // Form Validation and Submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const userType = document.getElementById('userType').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+            const institution = document.getElementById('institution')?.value || '';
+            const studentId = document.getElementById('studentId')?.value || '';
+            const department = document.getElementById('department')?.value || '';
+            const semester = document.getElementById('semester')?.value || '';
+            const address = document.getElementById('address').value || '';
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!terms) {
+                alert('Please agree to Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (!/^\d{10,11}$/.test(phone)) {
+                alert('Please enter a valid 10-11 digit phone number');
+                return;
+            }
+            
+            if (!gender) {
+                alert('Please select your gender');
+                return;
+            }
+            
+            if (!userType) {
+                alert('Please select your account type');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('bookRentalUsers')) || [];
+            
+            // Check if user already exists
+            if (users.some(u => u.email === email)) {
+                alert('User with this email already exists! Please login instead.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                fullName,
+                email,
+                password, // Note: In production, hash this password!
+                userType,
+                gender,
+                phone,
+                city,
+                institution,
+                studentId,
+                department,
+                semester,
+                address,
+                joinedDate: new Date().toISOString(),
+                uploadedBooks: [],
+                orders: [],
+                profileImage: null
+            };
+            
+            // Add to users array
+            users.push(newUser);
+            
+            // Save to localStorage
+            localStorage.setItem('bookRentalUsers', JSON.stringify(users));
+            
+            // Store current user session (without password)
+            const { password: pwd, ...userWithoutPassword } = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(userWithoutPassword));
+            
+            // Show success message
+            alert('Account created successfully! Welcome to SecondPage.');
+            
+            // Redirect to home page
+            window.location.href = 'index.html';
+        });
+        
+        // Real-time validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            if (this.value && password !== this.value) {
+                this.style.borderColor = 'var(--danger-color)';
+            } else {
+                this.style.borderColor = '';
+            }
+        });
+        
+        document.getElementById('phone').addEventListener('input', function() {
+            if (this.value && !/^\d{10,11}$/.test(this.value)) {
+                this.style.borderColor = 'var(--danger-color)';
+            } else {
+                this.style.borderColor = '';
+            }
+        });
+        
+        // Login button functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (currentUser) {
+                logoutBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.fullName || 'User'}`;
+                logoutBtn.onclick = function() {
+                    if (confirm('Are you sure you want to logout?')) {
+                        localStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                    }
+                };
+            } else {
+                logoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                logoutBtn.onclick = function() {
+                    window.location.href = 'login.html';
+                };
+            }
+        });
+    </script>
+    <script src="init.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo - Left Side -->
+        <div class="logo-section">
+            <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+            <span class="logo-text">SECONDPAGE</span>
+        </div>
+        
+        <!-- Navigation Links - Center -->
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" id="nav-home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="book-listing.html" class="nav-link" id="nav-browse">
+                    <i class="fas fa-book-open"></i> Browse Books
+                </a>
+                <a href="categories.html" class="nav-link" id="nav-categories">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="upload-book.html" class="nav-link" id="nav-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                </a>
+                <a href="my-orders.html" class="nav-link" id="nav-orders">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="contact.html" class="nav-link" id="nav-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+        
+        <!-- Right Side Actions -->
+        <div class="nav-right">
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Categories Section -->
+    <section class="categories-container">
+        <h1 class="section-title">Browse Categories</h1>
+        
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- Categories will be loaded dynamically -->
+        </div>
+        
+        <div id="categoryBooks" class="mt-4">
+            <!-- Books for selected category will appear here -->
+        </div>
+    </section>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').className = 
+                navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        });
+        
+        // Check authentication
+      // Check authentication
+document.addEventListener('DOMContentLoaded', function() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const logoutBtn = document.getElementById('logoutBtn');
+    
+    if (currentUser) {
+        logoutBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+        logoutBtn.onclick = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        };
+    } else {
+        logoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+        logoutBtn.onclick = function() {
+            window.location.href = 'login.html';
+        };
+    }
+    
+    loadCategories();
+});
+        
+        // Load categories
+        function loadCategories() {
+            const categories = [
+                { name: 'Action & Adventure', icon: 'fa-fist-raised', count: 0 },
+                { name: 'Analysis & Strategy', icon: 'fa-chart-line', count: 0 },
+                { name: 'Biographies & True Accounts', icon: 'fa-user-tie', count: 0 },
+                { name: 'Business & Economics', icon: 'fa-briefcase', count: 0 },
+                { name: 'Computing & Digital Media', icon: 'fa-laptop-code', count: 0 },
+                { name: 'Crafts & Lifestyle', icon: 'fa-home', count: 0 },
+                { name: 'Crime & Horror', icon: 'fa-ghost', count: 0 },
+                { name: 'Engineering', icon: 'fa-cogs', count: 0 },
+                { name: 'Fiction', icon: 'fa-book-open', count: 0 },
+                { name: 'Literature', icon: 'fa-pen-fancy', count: 0 },
+                { name: 'Science', icon: 'fa-flask', count: 0 },
+                { name: 'Textbooks', icon: 'fa-graduation-cap', count: 0 }
+            ];
+            
+            const grid = document.getElementById('categoriesGrid');
+            const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+            
+            // Check if any books exist
+            if (books.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fas fa-book"></i>
+                        <h3>No Books Available Yet</h3>
+                        <p>Be the first to upload a book!</p>
+                        <a href="upload-book.html" class="btn btn-primary mt-2">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload First Book
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            categories.forEach(category => {
+                // Count books in this category
+                const count = books.filter(book => book.category === category.name).length;
+                category.count = count;
+                
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon">
+                        <i class="fas ${category.icon}"></i>
+                    </div>
+                    <h3>${category.name}</h3>
+                    <p>${count} books available</p>
+                `;
+                
+                card.addEventListener('click', () => {
+                    if (count > 0) {
+                        showCategoryBooks(category.name);
+                    } else {
+                        alert(`No books available in ${category.name} yet. Be the first to upload!`);
+                    }
+                });
+                grid.appendChild(card);
+            });
+        }
+        
+        function showCategoryBooks(categoryName) {
+            const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+            const categoryBooks = books.filter(book => book.category === categoryName);
+            
+            const container = document.getElementById('categoryBooks');
+            
+            if (categoryBooks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book"></i>
+                        <h3>No Books in ${categoryName}</h3>
+                        <p>Be the first to upload a book in this category!</p>
+                        <a href="upload-book.html" class="btn btn-primary mt-2">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <h2>Books in ${categoryName}</h2>
+                <div class="books-grid" id="categoryBooksGrid"></div>
+            `;
+            
+            const grid = document.getElementById('categoryBooksGrid');
+            
+            categoryBooks.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-image">
+                        <img src="${book.image || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${book.title}">
+                        <span class="book-badge">${book.condition || 'Good'}</span>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">By ${book.author}</p>
+                        <div class="book-price">₹${book.rentPrice || book.price || 'Contact'}</div>
+                        <div class="book-actions">
+                            <button class="btn btn-primary btn-sm view-details" data-id="${book.id}">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(bookCard);
+            });
+            
+            // Add event listeners for view details
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const bookId = this.dataset.id;
+                    const books = JSON.parse(localStorage.getItem('bookRentalBooks')) || [];
+                    const book = books.find(b => b.id == bookId);
+                    
+                    if (book) {
+                        localStorage.setItem('selectedBook', JSON.stringify(book));
+                        window.location.href = 'book-detail.html';
+                    }
+                });
+            });
+            
+            // Scroll to books section
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+    <script src="init.js"></script>
+</body>
+</html>

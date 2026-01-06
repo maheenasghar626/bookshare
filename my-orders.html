@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - SecondPage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo - Left Side -->
+        <div class="logo-section">
+            <img src="sana logo.jpeg" alt="SecondPage Logo" class="logo-image">
+            <span class="logo-text">SECONDPAGE</span>
+        </div>
+        
+        <!-- Navigation Links - Center -->
+        <div class="nav-center">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" id="nav-home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="book-listing.html" class="nav-link" id="nav-browse">
+                    <i class="fas fa-book-open"></i> Browse Books
+                </a>
+                <a href="categories.html" class="nav-link" id="nav-categories">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="upload-book.html" class="nav-link" id="nav-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Book
+                </a>
+                <a href="my-orders.html" class="nav-link" id="nav-orders">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="contact.html" class="nav-link" id="nav-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+        
+        <!-- Right Side Actions -->
+        <div class="nav-right">
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-primary btn-sm login-btn" id="logoutBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+    <!-- Orders Section -->
+    <div class="orders-container">
+        <div class="orders-header">
+            <h1>My Orders</h1>
+            <p>Track and manage your book rentals</p>
+        </div>
+        
+        <div class="orders-table" id="ordersTable">
+            <!-- Orders will be loaded dynamically -->
+        </div>
+        
+        <div id="noOrders" class="empty-state" style="display: none;">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>No Orders Yet</h3>
+            <p>You haven't placed any orders yet.</p>
+            <a href="book-listing.html" class="btn btn-primary mt-2">
+                <i class="fas fa-book-open"></i> Browse Books
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.querySelector('i').className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').className = 
+                navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        });
+        
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('logoutBtn').innerHTML = `<i class="fas fa-user"></i> ${currentUser.studentId || 'User'}`;
+                loadOrders();
+            } else {
+                alert('Please login to view orders');
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // Load orders
+        function loadOrders() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const allOrders = JSON.parse(localStorage.getItem('bookRentalOrders')) || [];
+            const userOrders = allOrders.filter(order => order.userId === currentUser.id);
+            const table = document.getElementById('ordersTable');
+            const noOrders = document.getElementById('noOrders');
+            
+            if (userOrders.length === 0) {
+                table.style.display = 'none';
+                noOrders.style.display = 'block';
+                return;
+            }
+            
+            table.style.display = 'block';
+            noOrders.style.display = 'none';
+            
+            // Sort by date (newest first)
+            userOrders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+            
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Book</th>
+                            <th>Amount</th>
+                            <th>Duration</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            userOrders.forEach(order => {
+                const orderDate = new Date(order.orderDate);
+                const formattedDate = orderDate.toLocaleDateString('en-IN');
+                const formattedTime = orderDate.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                
+                tableHTML += `
+                    <tr>
+                        <td><strong>${order.orderId}</strong></td>
+                        <td>${formattedDate}<br><small>${formattedTime}</small></td>
+                        <td>
+                            <strong>${order.bookTitle}</strong><br>
+                            <small>${order.bookAuthor}</small>
+                        </td>
+                        <td>₹${order.totalAmount}</td>
+                        <td>${order.duration} days</td>
+                        <td>
+                            <span class="text-muted">${order.paymentMethod}</span><br>
+                            <small class="${order.paymentStatus === 'Paid' ? 'status shipped' : 'status pending'}" style="padding: 2px 8px; font-size: 0.8rem;">
+                                ${order.paymentStatus}
+                            </small>
+                        </td>
+                        <td>
+                            <span class="status ${order.orderStatus.toLowerCase()}">
+                                ${order.orderStatus}
+                            </span>
+                        </td>
+                        <td>
+                            ${order.orderStatus === 'Processing' || order.orderStatus === 'Pending' ? 
+                                `<button class="action-btn cancel" onclick="cancelOrder('${order.orderId}')">Cancel</button>` : 
+                                order.orderStatus === 'Shipped' ? 
+                                `<button class="action-btn cancel" onclick="requestReturn('${order.orderId}')">Return</button>` :
+                                ''
+                            }
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            table.innerHTML = tableHTML;
+        }
+        
+        // Cancel order function
+        window.cancelOrder = function(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                const orders = JSON.parse(localStorage.getItem('bookRentalOrders')) || [];
+                const orderIndex = orders.findIndex(order => order.orderId === orderId);
+                
+                if (orderIndex !== -1) {
+                    orders[orderIndex].orderStatus = 'Cancelled';
+                    localStorage.setItem('bookRentalOrders', JSON.stringify(orders));
+                    alert('Order cancelled successfully!');
+                    loadOrders();
+                }
+            }
+        };
+        
+        // Request return function
+        window.requestReturn = function(orderId) {
+            if (confirm('Request return for this book? You will receive your security deposit after verification.')) {
+                const orders = JSON.parse(localStorage.getItem('bookRentalOrders')) || [];
+                const orderIndex = orders.findIndex(order => order.orderId === orderId);
+                
+                if (orderIndex !== -1) {
+                    orders[orderIndex].orderStatus = 'Return Requested';
+                    localStorage.setItem('bookRentalOrders', JSON.stringify(orders));
+                    alert('Return request submitted! Contact the book owner for return arrangements.');
+                    loadOrders();
+                }
+            }
+        };
+        
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <script src="init.js"></script>
+</body>
+</html>

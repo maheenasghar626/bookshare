@@ -1,0 +1,142 @@
+/* Dark Theme Specific Styles */
+[data-theme="dark"] .navbar {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .search-box input {
+    background-color: var(--card-bg);
+    border-color: #444;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .search-box input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(109, 156, 232, 0.2);
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+    background-color: var(--card-bg);
+    border-color: #444;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus,
+[data-theme="dark"] .form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(109, 156, 232, 0.2);
+}
+
+[data-theme="dark"] .category-btn {
+    background-color: var(--card-bg);
+    border-color: #444;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .category-btn.active,
+[data-theme="dark"] .category-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .upload-preview {
+    border-color: #444;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .upload-preview:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(109, 156, 232, 0.05);
+}
+
+[data-theme="dark"] .book-card,
+[data-theme="dark"] .form-container,
+[data-theme="dark"] .upload-container,
+[data-theme="dark"] .book-detail-img,
+[data-theme="dark"] .book-detail-info,
+[data-theme="dark"] .checkout-form,
+[data-theme="dark"] .order-summary,
+[data-theme="dark"] .contact-info,
+[data-theme="dark"] .contact-form,
+[data-theme="dark"] .category-card,
+[data-theme="dark"] .step,
+[data-theme="dark"] .stat {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+}
+
+[data-theme="dark"] .status.pending {
+    background-color: #332701;
+    color: #ffd54f;
+}
+
+[data-theme="dark"] .status.processing {
+    background-color: #032830;
+    color: #4fc3f7;
+}
+
+[data-theme="dark"] .status.shipped {
+    background-color: #0d2914;
+    color: #81c784;
+}
+
+[data-theme="dark"] .status.cancelled {
+    background-color: #3c0b0b;
+    color: #f28b82;
+}
+
+[data-theme="dark"] .payment-method {
+    border-color: #444;
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .payment-method:hover {
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .payment-method.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(109, 156, 232, 0.1);
+}
+
+[data-theme="dark"] .university-intro {
+    background-color: #1a1a2e;
+}
+
+[data-theme="dark"] .how-it-works {
+    background-color: #1a1a2e;
+}
+
+[data-theme="dark"] .rental-details {
+    background-color: #2d2d2d;
+}
+
+[data-theme="dark"] .terms-info {
+    background-color: #2d2d2d;
+}
+
+[data-theme="dark"] .whatsapp-contact {
+    background-color: rgba(37, 211, 102, 0.15);
+}
+
+[data-theme="dark"] .orders-table {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+}
+
+[data-theme="dark"] th {
+    background-color: #2d3748;
+    color: white;
+}
+
+[data-theme="dark"] td {
+    border-bottom: 1px solid #333;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background-color: rgba(109, 156, 232, 0.1);
+}
